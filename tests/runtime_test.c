@@ -1,0 +1,20 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+#include <assert.h>
+#include <math.h>
+#include <stdio.h>
+#include "runtime.h"
+#include "presets.h"
+static double energy(void){double x=0;for(unsigned b=0;b<100;b++){af_render(256);float*p=af_output();for(unsigned i=0;i<512;i++){assert(isfinite(p[i]));assert(fabsf(p[i])<=.751f);x+=p[i]*p[i];}}return x;}
+static void press(unsigned b){af_button(b,1,0);af_button(b,0,0);}
+static unsigned cycles(void){unsigned crossings=0;float previous=0;for(unsigned b=0;b<172;b++){af_render(256);float*p=af_output();for(unsigned k=0;k<256;k++){if(previous<=0&&p[k*2]>0)crossings++;previous=p[k*2];}}return crossings;}
+int main(void){
+ af_init();assert(energy()==0);af_key(60,100);assert(energy()>0);af_key(67,100);assert(af_voice_count()==1);af_key(67,0);assert(energy()>0);af_key(60,0);for(unsigned i=0;i<500;i++)af_render(256);assert(af_voice_count()==0);
+ af_init();vf_set_setting(1,1);af_key(60,100);af_key(60,0);assert(energy()>0);assert(af_voice_count()==1);vf_set_setting(1,0);for(unsigned i=0;i<500;i++)af_render(256);assert(af_voice_count()==0);
+ fe_engine e;fe_init(&e);fe_on(&e,1,60);int32_t q[64];for(unsigned p=0;p<FE_COUNT;p++){assert(!fe_set(&e,p,NAN));assert(!fe_set(&e,p,INFINITY));for(unsigned end=0;end<2;end++){assert(fe_set(&e,p,end?me_params[p].hi:me_params[p].lo));for(unsigned b=0;b<100;b++){fe_render(&e,q,32);for(unsigned i=0;i<64;i++)assert(q[i]>=-16384&&q[i]<=16384);}}fe_set(&e,p,me_params[p].initial);}
+ for(unsigned p=0;p<FP_COUNT;p++){fp_load(&e,p);fe_on(&e,1,48);long long sum=0;for(unsigned b=0;b<3000;b++){fe_render(&e,q,32);for(unsigned i=0;i<64;i++){assert(q[i]>=-16384&&q[i]<=16384);sum+=(long long)q[i]*q[i];}}assert(sum>0);}
+ af_init();for(unsigned i=0;i<128;i++)vf_set_step(i,49+i%12);press(AC_PLAY);assert(af_control_get(4));energy();assert(af_control_get(5)>0);assert(vf_set_step(12,70));assert(vf_step(12)==70);assert(af_control_get(4));assert(af_button_lights()&(1u<<16));
+ press(AC_PARA);af_encoder(4,-3);assert(vf_get(4)<me_params[4].initial);af_button(AC_SHIFT,1,0);af_pad(4,1);af_pad(4,0);af_button(AC_SHIFT,0,0);assert(af_control_get(8)==1);float amp=vf_get(ME_ENV+1);af_fader(0,20);assert(vf_get(ME_ENV+1)==amp);assert(vf_get(ME_ENV+8)!=4);
+ af_init();vf_set(1,0);vf_set(10,0);vf_set(16,0);vf_set(18,0);vf_set(35,0);vf_set(37,128);af_key(60,100);unsigned c=cycles();assert(c>255&&c<268);af_key(67,100);unsigned g=cycles();assert(g>385&&g<400);af_key(67,0);c=cycles();assert(c>255&&c<268);
+ for(unsigned b=0;b<AC_BUTTON_COUNT;b++){press(b);for(unsigned n=0;n<12;n++){press(AC_RIGHT);af_draw();assert(ac_display_count()<=64);}}
+ puts("MonoMI engine, held-note, bounds, preset, sequencing and control checks passed");return 0;
+}
