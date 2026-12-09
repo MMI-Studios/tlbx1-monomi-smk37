@@ -1,3 +1,46 @@
+# MonoMI handoff — 2026-12-09 About BUILD 1
+
+About page: "BUILD 1" on its own line below the version; website
+tlbx.mmistudios.io. Raw 7b4ba5eb… (75424 bytes), portable b712acaa…;
+reproducible; tests pass. No flashing, no Git.
+
+# MonoMI handoff — 2026-12-09 About page
+
+Global gains a read-only About page (page 5 of 6; Overload stays last): name,
+version, ID SMK-37_985, MMI Studios / Richard Bakos, Melodee credits, GPL-3.0,
+tlbx.mmistudios.io. Raw 20077ddf… (75408 bytes), portable b60cdcd8…;
+reproducible; tests pass. Not hardware-tested. No flashing, no Git.
+
+# MonoMI handoff — 2026-12-09 USB names
+
+USB strings now "TLBX-1 MonoMI SMK37" (+ Out / In / Update), manufacturer MMI
+Studios, via the Animate pattern: vendor usb.c USB_STRINGS_OVERRIDE hook,
+tools/build.py generates gen/smk37_usb_strings.h. Updater regexes accept all four
+TLBX-1 names; cache query ?v=names2. Raw 19fc29d9… (75168 bytes), portable
+fa6b523d…; reproducible; tests pass. Not hardware-tested. No flashing, no Git.
+
+# MonoMI handoff — 2026-12-09 MIDI page
+
+Owner request (from the Animate session): ported Animate BUILD 5's MIDI features.
+src/runtime.c: Global MIDI page (page 4; Overload now page 5) with MIDI CHANNEL,
+MIDI CLOCK (INT / MIDI IN: 6 ticks per sixteenth, tempo measured per beat) and
+TRANSPORT (Start / Continue / Stop), not saved; af_midi routes 0xF8+ to
+realtime(). src/hardware_entry.c: keys / wheels / sustain queued as USB MIDI out
+on the channel (hosts do not yet receive it: open USB issue). Native tests pass
+incl. sync test; SMK raw 90f9ff79… (75072 bytes), portable 811ee871…;
+reproducible. Not hardware-tested. No flashing, no Git.
+
+# MonoMI handoff — 2026-12-07 updater route
+
+Owner request (applied from the Animate session): the browser updater now uses
+the device-updater-first route shared by Animate/Void/FMMI. Copied Animate's
+web/loader-entry.js (startDeviceUpdater, smkOutputs), web/discovery.js and
+vendor/melodee/web/installer fm1ota.js / smk37-update.js (accept TLBX-1 Animate
+SMK37, Melodee and SMK-37 names; raw MIDI logging only with ?rawlog);
+update.html/update.js re-laid out (Connect and check under Other options).
+Added tests/loader_entry_test.mjs and tests/discovery_test.mjs (pass). No
+firmware source change, no rebuild/package needed, no flashing, no Git.
+
 # MonoMI handoff — 2026-12-04
 
 ## Local repository initialization

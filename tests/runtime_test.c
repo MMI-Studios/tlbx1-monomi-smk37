@@ -16,5 +16,20 @@ int main(void){
  press(AC_PARA);af_encoder(4,-3);assert(vf_get(4)<me_params[4].initial);af_button(AC_SHIFT,1,0);af_pad(4,1);af_pad(4,0);af_button(AC_SHIFT,0,0);assert(af_control_get(8)==1);float amp=vf_get(ME_ENV+1);af_fader(0,20);assert(vf_get(ME_ENV+1)==amp);assert(vf_get(ME_ENV+8)!=4);
  af_init();vf_set(1,0);vf_set(10,0);vf_set(16,0);vf_set(18,0);vf_set(35,0);vf_set(37,128);af_key(60,100);unsigned c=cycles();assert(c>255&&c<268);af_key(67,100);unsigned g=cycles();assert(g>385&&g<400);af_key(67,0);c=cycles();assert(c>255&&c<268);
  for(unsigned b=0;b<AC_BUTTON_COUNT;b++){press(b);for(unsigned n=0;n<12;n++){press(AC_RIGHT);af_draw();assert(ac_display_count()<=64);}}
+ /* Global MIDI page (Overload moves to page 5): send channel, MIDI CLOCK, TRANSPORT. */
+ {static int32_t q[64];af_midi(0xFC,0,0);while(af_control_get(0)!=V_GLOBAL)press(AC_GLOBE);press(AC_LEFT);assert(af_control_get(6)==5);press(AC_LEFT);assert(af_control_get(6)==4);af_draw();assert(ac_display_count()>11&&ac_display_count()<=64);press(AC_LEFT);assert(af_control_get(6)==3);af_draw();assert(ac_display_count()<=64);
+  assert(af_midi_channel()==0);af_encoder(0,20);assert(af_midi_channel()==15);af_encoder(0,-20);assert(af_midi_channel()==0);
+  if(af_control_get(4))press(AC_PLAY);
+  af_midi(0xFA,0,0);assert(af_control_get(4)==0);
+  af_encoder(2,1);af_midi(0xFA,0,0);assert(af_control_get(4)==1&&af_control_get(5)==0);af_midi(0xFC,0,0);assert(af_control_get(4)==0);
+  af_encoder(1,1);af_draw();assert(ac_display_count()<=64);
+  af_midi(0xFA,0,0);for(unsigned b=0;b<3000;b++)af_render_q15(q,32);assert(af_control_get(4)==1&&af_control_get(5)==0);
+  af_midi(0xF8,0,0);for(unsigned b=0;b<29;b++)af_render_q15(q,32);assert(af_control_get(5)==0);
+  for(unsigned t=0;t<5;t++){af_midi(0xF8,0,0);for(unsigned b=0;b<29;b++)af_render_q15(q,32);}assert(af_control_get(5)==0);
+  af_midi(0xF8,0,0);for(unsigned b=0;b<29;b++)af_render_q15(q,32);assert(af_control_get(5)==1);
+  for(unsigned t=0;t<24;t++){af_midi(0xF8,0,0);for(unsigned b=0;b<29;b++)af_render_q15(q,32);}
+  assert(af_control_get(5)==5);assert(vf_setting(0)>=118&&vf_setting(0)<=120);
+  af_midi(0xFC,0,0);assert(af_control_get(4)==0);af_midi(0xFB,0,0);assert(af_control_get(4)==1&&af_control_get(5)==5);
+  af_midi(0xFC,0,0);af_encoder(1,-1);af_encoder(2,-1);vf_set_setting(0,120);}
  puts("MonoMI engine, held-note, bounds, preset, sequencing and control checks passed");return 0;
 }

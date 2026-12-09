@@ -20,7 +20,7 @@ Common navigation and physical LEDs follow Animate, Void Seed and FMMI.
 | Sequence pad | Toggle step; hold pad and turn K1 to change note |
 | PLAY | Start/stop transport without leaving the editor |
 | PATCH | Browse eight sounds; Pad 1/PATCH asks to load; Pad 1/PARA confirms; Pad 2/Left cancels |
-| GLOBE | Audio, Timing, Engine, Overload pages |
+| GLOBE | Audio, Timing, Engine, MIDI, About, Overload pages (Left once: Overload, twice: About, three times: MIDI) |
 | Shift + Pad 16 | Visualizer; arrows select scope/spectrum/vectorscope |
 
 Pitch wheel bends two semitones. Mod wheel sets LFO 1 depth. Last pressed key
@@ -45,3 +45,21 @@ Preset loading replaces sound and FX and releases notes; it retains the sequence
 Browser exports save parameters, sequence, masks, tempo, Hold, master and FX.
 Device saving, recording, arpeggiation and scale/chord functions are unavailable;
 their buttons are not reassigned to unrelated operations.
+
+## MIDI page (Global)
+
+K1 **MIDI CHANNEL** 1–16 (send channel for keys, wheels and sustain; default 1),
+K2 **MIDI CLOCK** INT / MIDI IN, K3 **TRANSPORT** OFF / ON. MIDI IN: the
+sequencer steps every 6 incoming clock ticks (sixteenths) and TEMPO follows the
+measured beat; with no clock, a playing sequence waits. TRANSPORT ON: MIDI Start
+restarts from step 1 (on the next tick with MIDI clock), Continue resumes, Stop
+stops. Same behaviour as Animate. Not saved: 1 / INT / OFF at power-on. In FL
+Studio enable the keyboard's MIDI output and Send master sync. Keyboard ->
+computer MIDI is sent but does not yet arrive (open USB issue, see
+animate-firmware/docs/USB_MIDI_OUT_INVESTIGATION.md).
+
+## About page (Global)
+
+Read-only: TLBX-1 MonoMI, version, build number, firmware ID SMK-37_985, MMI Studios / Richard
+Bakos, credits (based on Melodee by Leo Kuroshita; SMK port by ChanceTheMaker),
+license GPL-3.0, tlbx.mmistudios.io.

@@ -1,5 +1,9 @@
 # TLBX MonoMI for SMK-37 Pro
 
+![Static Badge](https://img.shields.io/badge/Version-0.1.0-orange)
+
+See [CHANGELOG.md](CHANGELOG.md) for consolidated changes and current MIDI/updater limitations.
+
 A standalone monophonic three-oscillator instrument adapted from desktop TLBX-1
 MonoMI, with locally owned SMK platform sources and the shared firmware controls.
 
