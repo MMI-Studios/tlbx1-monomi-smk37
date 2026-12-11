@@ -1,30 +1,24 @@
 # TLBX MonoMI for SMK-37 Pro
 
-![Static Badge](https://img.shields.io/badge/Version-0.1.0-orange)
+![Static Badge](https://img.shields.io/badge/Version-0.1.1-orange)
 
 See [CHANGELOG.md](CHANGELOG.md) for consolidated changes and current MIDI/updater limitations.
 
-A standalone monophonic three-oscillator instrument adapted from desktop TLBX-1
-MonoMI, with locally owned SMK platform sources and the shared firmware controls.
+A standalone monophonic three-oscillator instrument adapted from desktop TLBX-1 MonoMI, with locally owned SMK platform sources and the shared firmware controls.
 
 - Three sine/triangle/saw/pulse oscillators with enable, octave, detune, mix and PWM.
 - Two filters with bypass, five modes, cutoff/resonance, morph, pre/post drive and envelope-driven saturation.
 - Amp and two filter ADSRs; shared/independent filter envelopes and serial/parallel routing.
 - Three LFOs with fifteen targets, five shapes, rate/depth and tempo sync.
 - Last-note priority, held-key fallback, MIDI, Hold/sustain and pitch/mod wheels.
-- One live-editable 128-step note sequence across eight pages, randomization masks,
-  eight factory sounds and shared distortion/chorus/delay/reverb.
+- One live-editable 128-step note sequence across eight pages, randomization masks, 64 factory sounds and shared distortion/chorus/delay/reverb.
 - Hardware-layout simulator, browser project files and dedicated 985 packaging.
 
-The C filters approximate the desktop FunDSP filters. This is not a claim of
-sound parity or hardware acceptance. See [status](docs/STATUS.md),
-[controls](docs/CONTROLS.md) and [installation](docs/INSTALL.md).
+The C filters approximate the desktop FunDSP filters. This is not a claim of sound parity or hardware acceptance. See [status](docs/STATUS.md), [controls](docs/CONTROLS.md) and [installation](docs/INSTALL.md).
 
 ## Build
 
-Use Linux/WSL with Python 3, a C compiler, Node.js, Zig 0.13.0 and the JieLi
-pi32v2 Linux toolchain. Compiler binaries and official stock firmware are external
-prerequisites; all source dependencies are included here.
+Use Linux/WSL with Python 3, a C compiler, Node.js, Zig 0.13.0 and the JieLi pi32v2 Linux toolchain. Compiler binaries and official stock firmware are external prerequisites; all source dependencies are included here.
 
 ```sh
 python3 tools/build.py test
@@ -33,11 +27,16 @@ JIELI_TOOLCHAIN=/path/to/toolchain python3 tools/build.py smk
 node tools/package.mjs --stock '/path/to/SMK-37 Pro_016.fwsc'
 ```
 
-From this directory, `python -m http.server 8798 --bind 127.0.0.1` serves the
-simulator at http://127.0.0.1:8798/web/ and updater at
-http://127.0.0.1:8798/web/update.html. Click Enable audio in the simulator.
-The parent launcher's `/monomi/` route uses the same files.
+From this directory, `python -m http.server 8798 --bind 127.0.0.1` serves the simulator at http://127.0.0.1:8798/web/ and updater at http://127.0.0.1:8798/web/update.html. Click Enable audio in the simulator. The parent launcher's `/monomi/` route uses the same files.
 
-GPL-3.0-only; retain [attribution](LICENSING.md). MonoMI has its own local Git
-repository on `main`; see [repository boundaries](docs/REPOSITORY.md) for
-publication and parent integration. Build outputs and stock inputs are ignored.
+GPL-3.0-only; retain [attribution](LICENSING.md). MonoMI has its own local Git repository on `main`; see [repository boundaries](docs/REPOSITORY.md) for publication and parent integration. Build outputs and stock inputs are ignored.
+
+## Patch banks and saving
+
+PATCH (or Home Pad 9) opens the selected bank without changing sound. Pad 1 loads, Pad 2 returns Home, Pad 3 saves, and Pad 4 selects a bank. On the bank screen, Pads 1–4 select Factory 1–4 and Pads 9–12 select User 1–4. Each bank has 16 patches. Left/Right or K1 moves within that bank and stops at its first/last patch. Pad 1 or PARA confirms a load/save; Pad 2 or Left cancels.
+
+Factory banks are read-only: Save from a factory bank opens user-bank selection. Choose a user bank, choose a destination patch, then press Pad 3 and confirm. Factory 1 preserves the original sixteen sounds. Factory 2 is Industrial, Factory 3 Ambient, and Factory 4 Techno/Trance. Each genre sound has a distinct 128-step/eight-bar phrase and tempo. Confirming a genre load replaces sound, FX, sequence and tempo; it keeps playback running or stopped as it was. Bank 1 loads retain the existing sequence and tempo. See [the catalog](docs/FACTORY_BANKS.md) for names and tempos.
+
+User patches store sound parameters, all seven FX settings and randomization masks. User sound loading preserves sequencer notes, tempo, transport, master level and performance gates. Storage failure or an empty/corrupt patch leaves the current sound unchanged. A save is reported successful only after storage commits.
+
+Browser user banks use engine-specific IndexedDB and remain separate from device banks. Export project still saves the complete browser project, including its sequence. Device storage is isolated by firmware; switching firmware does not share user patches between engines. If an existing device region is not blank, use [Device storage setup](web/provision.html) to back it up and explicitly initialize this firmware's storage. Normal Save never silently erases foreign data.
