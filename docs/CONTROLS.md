@@ -19,7 +19,7 @@ Common navigation and physical LEDs follow Animate, Void Seed and FMMI.
 | SEQ / Shift + Pad 2 | Sequencer; arrows choose one of eight pages |
 | Sequence pad | Toggle step; hold pad and turn K1 to change note |
 | PLAY | Start/stop transport without leaving the editor |
-| PATCH | Browse eight sounds; Pad 1/PATCH asks to load; Pad 1/PARA confirms; Pad 2/Left cancels |
+| PATCH | Browse the current 16-patch bank; Pad 1/PATCH loads, Pad 2 Home, Pad 3 Save, Pad 4 Banks; Pad 1/PARA confirms; Pad 2/Left cancels |
 | GLOBE | Audio, Timing, Engine, MIDI, About, Overload pages (Left once: Overload, twice: About, three times: MIDI) |
 | Shift + Pad 16 | Visualizer; arrows select scope/spectrum/vectorscope |
 
@@ -41,9 +41,10 @@ LFO targets 0–14: cutoff, resonance, morph, filter-envelope amount/polarity,
 glide, O1–3 detune, O1–3 mix, O1–3 PWM. Shapes: sine, triangle, saw, square,
 sample-and-hold. Sync frequency = tempo/(15 × steps).
 
-Preset loading replaces sound and FX and releases notes; it retains the sequence.
+Preset loading replaces sound and FX and releases notes. Banks 2–4 also load
+their sequence and tempo; Bank 1 and user sounds retain the current sequence.
 Browser exports save parameters, sequence, masks, tempo, Hold, master and FX.
-Device saving, recording, arpeggiation and scale/chord functions are unavailable;
+Recording, arpeggiation and scale/chord functions are unavailable;
 their buttons are not reassigned to unrelated operations.
 
 ## MIDI page (Global)
@@ -63,3 +64,33 @@ animate-firmware/docs/USB_MIDI_OUT_INVESTIGATION.md).
 Read-only: TLBX-1 MonoMI, version, build number, firmware ID SMK-37_985, MMI Studios / Richard
 Bakos, credits (based on Melodee by Leo Kuroshita; SMK port by ChanceTheMaker),
 license GPL-3.0, tlbx.mmistudios.io.
+
+
+## Patch banks and saving
+
+PATCH (or Home Pad 9) opens the selected bank without changing sound. Pad 1
+loads, Pad 2 returns Home, Pad 3 saves, and Pad 4 selects a bank. On the bank
+screen, Pads 1–4 select Factory 1–4 and Pads 9–12 select User 1–4. Each bank has
+16 patches. Left/Right or K1 moves within that bank and stops at its first/last
+patch. Pad 1 or PARA confirms a load/save; Pad 2 or Left cancels.
+
+Factory banks are read-only: Save from a factory bank opens user-bank selection.
+Choose a user bank, choose a destination patch, then press Pad 3 and confirm.
+Factory 1 preserves the original sixteen sounds. Factory 2 is Industrial,
+Factory 3 Ambient, and Factory 4 Techno/Trance. Each genre sound has a distinct
+128-step/eight-bar phrase and tempo. Confirming a genre load replaces sound,
+FX, sequence and tempo; it keeps playback running or stopped as it was.
+Bank 1 loads retain the existing sequence and tempo. See [the catalog](FACTORY_BANKS.md) for names and tempos.
+
+User patches store sound parameters, all seven FX settings and randomization
+masks. User sound loading
+preserves sequencer notes, tempo, transport, master level and performance gates.
+Storage failure or an empty/corrupt patch leaves the current sound unchanged.
+A save is reported successful only after storage commits.
+
+Browser user banks use engine-specific IndexedDB and remain separate from device
+banks. Export project still saves the complete browser project, including its
+sequence. Device storage is isolated by firmware; switching firmware does not
+share user patches between engines. If an existing device region is not blank,
+use [Device storage setup](../web/provision.html) to back it up and explicitly
+initialize this firmware's storage. Normal Save never silently erases foreign data.

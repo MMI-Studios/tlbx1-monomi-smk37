@@ -4,56 +4,44 @@ User-visible changes for the standalone MonoMI firmware for SMK-37 Pro.
 Consolidated from the implementation and project records on 2026-12-09; no
 unrecorded release dates are assigned. SMK-37_985 is the update identity.
 
+## [0.1.1] - 2026-12-11
+
+- Added four factory and four user banks, each with 16 patches. Kept Bank 1 intact and organized Banks 2–4 as Industrial, Ambient and Techno/Trance. Each genre sound includes its own eight-bar sequence and FX, with matching per-slot tempo/key across the four firmware engines.
+- Added confirmed factory sequence/tempo replacement for genre sounds while retaining transport state. Bank 1 and user sound loads preserve the sequence.
+- Added PATCH Pad 4 bank selection: Pads 1–4 select factory banks and Pads 9–12 select user banks. Left/Right and K1 stay within the selected 16-patch bank.
+- Added confirmed user sound Save/Load on hardware and in separate browser-local banks. Sound parameters, FX and masks are saved without replacing sequencer data. Factory banks stay read-only; Save directs users to a user bank.
+- Added guarded device-storage setup with backup and explicit initialization for nonblank storage; normal Save does not erase unowned data. Save status follows durable commit, and failed/corrupt loads preserve the current sound. A failed read of either storage copy now stops the save before erasing any patches.
+
 ## [0.1.0] - 2026-12-09
 
 ### Instrument
 
-- Adapted desktop MonoMI as one monophonic three-oscillator instrument with
-  sine/triangle/saw/pulse waves, enable, octave, detune, mix and PWM controls.
-- Added two filters with five modes, bypass, cutoff/resonance, morph, drive,
-  serial/parallel routing and envelope-driven saturation.
-- Added amp and two filter ADSRs with shared/independent envelope routing,
-  plus three LFOs with fifteen targets, five shapes and tempo synchronization.
-- Added last-note priority with held-key fallback, MIDI input, Hold, sustain,
-  pitch bend and mod-wheel control of LFO 1 depth.
-- Added one live-editable 128-step sequence across eight pages, per-parameter
-  randomization masks and eight factory sounds.
-- Used bounded, allocation-free DSP with block-rate coefficient/modulation
-  preparation. Monophonic synthesis runs on CPU0 without automatic voice shedding.
+- Adapted desktop MonoMI as one monophonic three-oscillator instrument with sine/triangle/saw/pulse waves, enable, octave, detune, mix and PWM controls.
+- Added two filters with five modes, bypass, cutoff/resonance, morph, drive, serial/parallel routing and envelope-driven saturation.
+- Added amp and two filter ADSRs with shared/independent envelope routing, plus three LFOs with fifteen targets, five shapes and tempo synchronization.
+- Added last-note priority with held-key fallback, MIDI input, Hold, sustain, pitch bend and mod-wheel control of LFO 1 depth.
+- Added one live-editable 128-step sequence across eight pages, per-parameter randomization masks and eight factory sounds.
+- Used bounded, allocation-free DSP with block-rate coefficient/modulation preparation. Monophonic synthesis runs on CPU0 without automatic voice shedding.
 
 ### Interface and effects
 
-- Adopted shared Home/PARA/FX/GLOBE navigation, Shift shortcuts, physical LED
-  meanings, guarded preset loading and scope/spectrum/vectorscope views.
-- Added dedicated oscillator/filter banks and direct LFO/envelope selection;
-  faders edit the selected amp/filter ADSR, with cubic attack/release response.
-- Added coarse/fine knob adjustment, including 0.1 Hz LFO rate steps and
-  Shift-held 0.01 Hz steps.
+- Adopted shared Home/PARA/FX/GLOBE navigation, Shift shortcuts, physical LED meanings, guarded preset loading and scope/spectrum/vectorscope views.
+- Added dedicated oscillator/filter banks and direct LFO/envelope selection; faders edit the selected amp/filter ADSR, with cubic attack/release response.
+- Added coarse/fine knob adjustment, including 0.1 Hz LFO rate steps and Shift-held 0.01 Hz steps.
 - Added distortion, chorus, delay/reverb, level, pan and glide controls.
-- Added a hardware-layout simulator and browser project import/export preserving
-  parameters, steps, masks, tempo, Hold, master and effects.
+- Added a hardware-layout simulator and browser project import/export preserving parameters, steps, masks, tempo, Hold, master and effects.
 
 ### MIDI and installation
 
-- Added Global MIDI channel selection, internal/external clock and optional
-  Start/Continue/Stop following. External clock advances sixteenth steps every
-  six ticks and measures tempo per beat. Settings reset at power-on.
+- Added Global MIDI channel selection, internal/external clock and optional Start/Continue/Stop following. External clock advances sixteenth steps every six ticks and measures tempo per beat. Settings reset at power-on.
 - Added outgoing key/wheel/sustain MIDI queuing; host reception remains unresolved.
-- Renamed USB strings to MMI Studios / TLBX-1 MonoMI SMK37 with audio/updater
-  suffixes. Updaters recognize all four TLBX-1 names and legacy SMK/Melodee names.
-- Made device-updater entry the default browser installation route after package
-  verification and saved-work confirmation. Retained direct identity probing under
-  Other options and opt-in raw MIDI logging with `?rawlog`.
-- Added an independent source repository with local platform dependencies,
-  simulator/build tools and dedicated portable/official-updater packaging.
-  Official stock V016 remains user-supplied rather than distributed.
+- Renamed USB strings to MMI Studios / TLBX-1 MonoMI SMK37 with audio/updater suffixes. Updaters recognize all four TLBX-1 names and legacy SMK/Melodee names.
+- Made device-updater entry the default browser installation route after package verification and saved-work confirmation. Retained direct identity probing under Other options and opt-in raw MIDI logging with `?rawlog`.
+- Added an independent source repository with local platform dependencies, simulator/build tools and dedicated portable/official-updater packaging. Official stock V016 remains user-supplied rather than distributed.
 
 ### Known limitations
 
-- USB MIDI output and running-firmware identity replies remain unresolved;
-  the default updater route does not repair the underlying USB-output issue.
-- Embedded filters approximate the desktop FunDSP filters; exact sound parity
-  is not claimed. MonoMI remains monophonic.
-- No device saving, recording, step locks, arrangements, scale/chord mapping,
-  arpeggiator, TRS MIDI or selectable sample format.
+- USB MIDI output and running-firmware identity replies remain unresolved; the default updater route does not repair the underlying USB-output issue.
+- Embedded filters approximate the desktop FunDSP filters; exact sound parity is not claimed. MonoMI remains monophonic.
+- No device saving, recording, step locks, arrangements, scale/chord mapping, arpeggiator, TRS MIDI or selectable sample format.
 - Recent MIDI/USB-name changes have not received recorded hardware acceptance.

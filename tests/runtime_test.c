@@ -7,7 +7,22 @@
 static double energy(void){double x=0;for(unsigned b=0;b<100;b++){af_render(256);float*p=af_output();for(unsigned i=0;i<512;i++){assert(isfinite(p[i]));assert(fabsf(p[i])<=.751f);x+=p[i]*p[i];}}return x;}
 static void press(unsigned b){af_button(b,1,0);af_button(b,0,0);}
 static unsigned cycles(void){unsigned crossings=0;float previous=0;for(unsigned b=0;b<172;b++){af_render(256);float*p=af_output();for(unsigned k=0;k<256;k++){if(previous<=0&&p[k*2]>0)crossings++;previous=p[k*2];}}return crossings;}
-int main(void){
+#include "patch_banks_test.h"
+static void genre_test(void){
+ unsigned hashes[48];
+ for(unsigned p=0;p<64;p++){
+  af_init();vf_set_setting(0,113);vf_set_step(127,61);af_patch_load(p);
+  assert(!af_control_get(4));
+  if(p<16){assert(!fp_sequence(p));assert(vf_setting(0)==113&&vf_step(127)==61);continue;}
+  const uint8_t*s=fp_sequence(p);assert(s&&af_patch_factory_sequence(p));
+  assert(vf_setting(0)==fp_tempo(p));unsigned h=2166136261u,notes=0;
+  for(unsigned i=0;i<128;i++){assert(vf_step(i)==s[i]&&s[i]<=128);notes+=s[i]!=0;h=(h^s[i])*16777619u;}
+  assert(notes>4);for(unsigned j=0;j<p-16;j++)assert(h!=hashes[j]);hashes[p-16]=h;
+  for(unsigned i=0;i<FE_COUNT;i++)assert(isfinite(vf_get(i))&&vf_get(i)>=me_params[i].lo&&vf_get(i)<=me_params[i].hi);
+  press(AC_PLAY);assert(af_control_get(4));assert(energy()>0);af_patch_load(p);assert(af_control_get(4));
+ }
+}
+int main(void){patch_banks_test();genre_test();
  af_init();assert(energy()==0);af_key(60,100);assert(energy()>0);af_key(67,100);assert(af_voice_count()==1);af_key(67,0);assert(energy()>0);af_key(60,0);for(unsigned i=0;i<500;i++)af_render(256);assert(af_voice_count()==0);
  af_init();vf_set_setting(1,1);af_key(60,100);af_key(60,0);assert(energy()>0);assert(af_voice_count()==1);vf_set_setting(1,0);for(unsigned i=0;i<500;i++)af_render(256);assert(af_voice_count()==0);
  fe_engine e;fe_init(&e);fe_on(&e,1,60);int32_t q[64];for(unsigned p=0;p<FE_COUNT;p++){assert(!fe_set(&e,p,NAN));assert(!fe_set(&e,p,INFINITY));for(unsigned end=0;end<2;end++){assert(fe_set(&e,p,end?me_params[p].hi:me_params[p].lo));for(unsigned b=0;b<100;b++){fe_render(&e,q,32);for(unsigned i=0;i<64;i++)assert(q[i]>=-16384&&q[i]<=16384);}}fe_set(&e,p,me_params[p].initial);}
