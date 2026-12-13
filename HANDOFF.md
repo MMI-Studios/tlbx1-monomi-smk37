@@ -1,5 +1,11 @@
 # MonoMI handoff — 2026-12-09 About BUILD 1
 
+## Patch storage (2026-12-12)
+
+Saves now abort on flash read errors during either A/B selection. Native
+bank tests passed with faults at every read before erase. Rebuild and review
+packages before device testing. No hardware was flashed.
+
 ## Genre factory banks (2026-12-10)
 
 Bank 1 remains the original sixteen sounds. Banks 2–4 now contain 48 Industrial,

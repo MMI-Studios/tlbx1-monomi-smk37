@@ -10,7 +10,7 @@ unrecorded release dates are assigned. SMK-37_985 is the update identity.
 - Added confirmed factory sequence/tempo replacement for genre sounds while retaining transport state. Bank 1 and user sound loads preserve the sequence.
 - Added PATCH Pad 4 bank selection: Pads 1–4 select factory banks and Pads 9–12 select user banks. Left/Right and K1 stay within the selected 16-patch bank.
 - Added confirmed user sound Save/Load on hardware and in separate browser-local banks. Sound parameters, FX and masks are saved without replacing sequencer data. Factory banks stay read-only; Save directs users to a user bank.
-- Added guarded device-storage setup with backup and explicit initialization for nonblank storage; normal Save does not erase unowned data. Save status follows durable commit, and failed/corrupt loads preserve the current sound.
+- Added guarded device-storage setup with backup and explicit initialization for nonblank storage; normal Save does not erase unowned data. Save status follows durable commit, and failed/corrupt loads preserve the current sound. A failed read of either storage copy now stops the save before erasing any patches.
 
 ## [0.1.0] - 2026-12-09
 
