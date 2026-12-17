@@ -7,6 +7,8 @@ unrecorded release dates are assigned. SMK-37_985 is the update identity.
 ## [Unreleased]
 
 - The browser updater now stops if another updater conflicts with the selected keyboard. During the switch to update mode, it checks that the selected output disconnects, other keyboards stay connected and only one matching updater appears. Before installation, it rechecks the device identity and requires both MIDI ports to remain connected with matching IDs.
+- When resuming an update, the browser rechecks the MIDI ports after the keyboard replies. It stops if another SMK appears or an original updater port changes.
+- **Connect and check** now explains when it clears a verified connection and how to enable installation again with **Start device updater**.
 
 ## [0.1.2] - 2026-12-16
 
