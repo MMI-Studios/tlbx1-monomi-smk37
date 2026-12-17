@@ -42,7 +42,10 @@ function assertNoLoader(access){
 // The application re-enumerates on entry. Pin the verified loader ports from then on.
 export function sameLoader(previous,current){
  return isLoader(current.id)&&previous.id.text===current.id.text&&previous.name===current.name&&
-  ['input','output'].every(k=>previous.link[k]?.id&&previous.link[k].id===current.link[k]?.id&&current.link[k].state!=='disconnected');
+  ['input','output'].every(k=>{
+   const before=previous.link?.[k],now=current.link?.[k];
+   return before?.state==='connected'&&now?.state==='connected'&&!!before.id&&before.id===now.id;
+  });
 }
 export function smkOutputs(access){return [...access.outputs.values()].filter(p=>p.state!=='disconnected'&&APP_OUTPUT.test(p.name||''));}
 export async function startDeviceUpdater(access,Updater,log,{confirmed=false,outputId=''}={}){

@@ -6,7 +6,7 @@ unrecorded release dates are assigned. SMK-37_985 is the update identity.
 
 ## [Unreleased]
 
-- The browser updater now stops when an active updater conflicts with the selected keyboard or multiple updaters are visible. It rechecks the device identity and both MIDI ports before installation.
+- The browser updater now stops when an active updater conflicts with the selected keyboard or multiple updaters are visible. Before installation, it verifies the device identity and requires the original and rediscovered MIDI inputs and outputs to be connected with matching IDs.
 
 ## [0.1.2] - 2026-12-16
 

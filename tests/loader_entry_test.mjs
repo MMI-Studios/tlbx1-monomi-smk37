@@ -52,10 +52,19 @@ import {startDeviceUpdater,sameLoader} from '../web/loader-entry.js';
  other.state='disconnected';
  await go(acc([target,other]),{outputId:target.id});
  assert.equal(target.sent.length,1);
- const loader=(input,output)=>({id:{model:'ota-SMK-37',version:982,text:'ota-SMK-37_982'},name:ld.name,link:{input:{id:input},output:{id:output}}});
+ const loader=(input,output)=>({id:{model:'ota-SMK-37',version:982,text:'ota-SMK-37_982'},name:ld.name,link:{input:{id:input,state:'connected'},output:{id:output,state:'connected'}}});
  const verified=loader('in','out');
  assert.ok(sameLoader(verified,loader('in','out')));
  assert.ok(!sameLoader(verified,loader('in','other')));
  assert.ok(!sameLoader(verified,loader('other','out')));
+ for(const kind of ['input','output']){
+  const changed=loader('in','out');
+  changed.link[kind].state='disconnected';
+  assert.equal(sameLoader(changed,verified),false);
+  assert.equal(sameLoader(verified,changed),false);
+  delete changed.link[kind].state;
+  assert.equal(sameLoader(changed,verified),false);
+  assert.equal(sameLoader(verified,changed),false);
+ }
  console.log('PASS automatic and manual entry, conflicting loaders and changed MIDI ports');
 }
