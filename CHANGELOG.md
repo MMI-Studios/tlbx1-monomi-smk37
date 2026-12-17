@@ -4,6 +4,15 @@ User-visible changes for the standalone MonoMI firmware for SMK-37 Pro.
 Consolidated from the implementation and project records on 2026-12-09; no
 unrecorded release dates are assigned. SMK-37_985 is the update identity.
 
+## [0.1.2] - 2026-12-16
+
+- Moved USB MIDI streaming to endpoint 4 to correct outbound MIDI transmission and identity responses.
+- Preserved USB audio support and the existing RAM-based updater.
+- Added SynDRM recognition throughout MIDI discovery, updater entry and installation.
+- Refreshed browser module versioning to ensure updated device detection logic loads.
+- Expanded loader regression coverage for cross-firmware compatibility.
+- Updated the About screen to BUILD 3 and refreshed installation documentation and firmware package references.
+
 ## [0.1.1] - 2026-12-11
 
 - Added four factory and four user banks, each with 16 patches. Kept Bank 1 intact and organized Banks 2–4 as Industrial, Ambient and Techno/Trance. Each genre sound includes its own eight-bar sequence and FX, with matching per-slot tempo/key across the four firmware engines.

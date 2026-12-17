@@ -1,5 +1,24 @@
 # Install MonoMI
 
+## Candidate 2026-12-16: BUILD 3, USB MIDI to the computer
+
+USB-MIDI moves from endpoint 1 to bulk endpoint 4 (0x84 / 0x04), the layout M-VAVE's
+stock firmware uses: on endpoint 1 nothing the keyboard sent ever reached the
+computer (see
+[animate-firmware/docs/USB_MIDI_OUT_INVESTIGATION.md](../../animate-firmware/docs/USB_MIDI_OUT_INVESTIGATION.md)).
+Same `usb.c` change as SynDRM BUILD 8, which passed the owner's hardware check (MIDI into
+a DAW, Connect and check, saved-data backup and restore, with USB audio on). USB audio
+stays on endpoints 2 and 3; bcdDevice 3.07. The RAM updater is unchanged
+(`smk37-loader.bin` `5c38b272…`). This updater page also accepts a keyboard running
+SynDRM now. About → BUILD 3. Reproducible; all tests pass. Not yet tested on hardware.
+
+| File | SHA-256 |
+| --- | --- |
+| `monomi-candidate.bin` (116,080 bytes) | `fae86ac3fc67bb6b831ef14df7efea1db5e4368ce6b55da8c07f31664723acc0` |
+| `monomi-update.bin` | `f0e302507a1e1f1437bf6fae7c22e74c30f824792d99e538af4b507a30063632` |
+| `MonoMI-SMK-37-Pro_985.fwsc` | `a8d3e77b3803621ee8cf6ada518f83dce9122c594f0a6467fe9772359759d005` |
+| `MonoMI-SMK-37_985.fwsc` | `ce4cc57e154418532ed2aca0a81b8b86ca2ac2d63eb6a5265edacfb91fe76956` |
+
 ## Candidate 2026-12-09e: About page "BUILD 1" and website
 
 About page: build number on its own line below the version (BUILD 1), website
