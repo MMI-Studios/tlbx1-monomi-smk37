@@ -4,6 +4,10 @@ User-visible changes for the standalone MonoMI firmware for SMK-37 Pro.
 Consolidated from the implementation and project records on 2026-12-09; no
 unrecorded release dates are assigned. SMK-37_985 is the update identity.
 
+## [Unreleased]
+
+- The browser updater now stops when an active updater conflicts with the selected keyboard or multiple updaters are visible. It rechecks the device identity and both MIDI ports before installation.
+
 ## [0.1.2] - 2026-12-16
 
 - Moved USB MIDI streaming to endpoint 4 to correct outbound MIDI transmission and identity responses.
