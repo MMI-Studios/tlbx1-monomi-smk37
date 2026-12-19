@@ -1,4 +1,22 @@
-# MonoMI handoff — 2026-12-09 About BUILD 1
+# MonoMI handoff — 2026-12-17 devices
+
+## Audio (2026-12-18)
+
+The grain renderer now tracks active slots and caches pan gains. Check live budget changes and dense playback on hardware.
+Native, storage, WASM device checks and SMK build passed. Packaging pending.
+
+## Vectorscope (2026-12-18)
+
+The display now uses up to 16× automatic vectorscope zoom.
+Native display checks and WASM and SMK builds passed. Verify quiet and
+loud patches on the keyboard next. Updater packages have not been refreshed.
+
+Granulator and G8 are integrated in the standalone runtime and simulator.
+See docs/CONTROLS.md and docs/STATUS.md. The offline update starts with
+SHA-256 e9eba4d5. The owner confirmed the device controls and global
+settings on hardware. Next check high-density timing and user patch recall.
+
+## 2026-12-09 About BUILD 1
 
 ## Firmware release automation (2026-12-13)
 

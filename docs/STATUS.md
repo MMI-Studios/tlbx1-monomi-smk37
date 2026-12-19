@@ -1,5 +1,18 @@
 # MonoMI implementation scope
 
+## Granulator and G8 (2026-12-17)
+
+MonoMI now feeds a 16,384-sample mono ring with a stereo granular return
+and selectable pre/post G8. The Granulator uses linear interpolation and
+trapezoidal windows. There is no tape player or device automation. Patch
+size increased from 376 to 426 bytes within the 440-byte slot. The storage
+layout is unchanged. Native, storage, WASM worklet, device and 48 genre
+renders passed. Run node tests/devices_test.mjs after the WASM build.
+SMK image 121,440 bytes, resource arena 156,992 bytes. Offline packaging
+passed. The owner confirmed the physical Granulator, Grain Bus and G8
+controls, grain budget selection and PRE/POST routing. High-overlap timing
+and hardware save and recall remain unverified.
+
 ## Genre factory banks (2026-12-10)
 
 Bank 1 remains the original sixteen sounds. Banks 2–4 now contain 48 Industrial,

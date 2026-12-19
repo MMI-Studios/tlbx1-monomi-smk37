@@ -2,7 +2,7 @@
 import {patchStore} from './patch-store.js?v=banks1';
 const patches=patchStore('tlbx-monomi-patches');
 import {createHardwarePanel} from './hardware.js?v=sim2';
-const SIM={"name": "MonoMI", "wasm": "monomi.wasm", "proc": "monomi", "file": "monomi-project.json", "v": "genres1", "master": 5};
+const SIM={"name": "MonoMI", "wasm": "monomi.wasm", "proc": "monomi", "file": "monomi-project.json", "v": "devices1", "master": 5};
 const $=id=>document.getElementById(id);let context,node,meta,lastState;
 const status=text=>{$('status').textContent=text;};
 const send=message=>node?.port.postMessage(message);
