@@ -1,12 +1,24 @@
 # Changelog
 
-User-visible changes for the standalone MonoMI firmware for SMK-37 Pro.
-Consolidated from the implementation and project records on 2026-12-09; no
-unrecorded release dates are assigned. SMK-37_985 is the update identity.
+User-visible changes for the standalone MonoMI firmware for SMK-37 Pro. Consolidated from the implementation and project records on 2026-12-09; no unrecorded release dates are assigned. SMK-37_985 is the update identity.
 
-## [Unreleased]
+## [0.3.0] - 2026-12-19
 
-- The browser updater now stops when an active updater conflicts with the selected keyboard or multiple updaters are visible. Before installation, it verifies the device identity and requires the original and rediscovered MIDI inputs and outputs to be connected with matching IDs.
+- Added USB MIDI access to read, replace and clear individual user patches from the Library Manager.
+- Added shared SMK-37 storage and verified backup and restore in the updater. Compatible updates keep saves. Confirming an instrument switch erases the previous banks and settings. Back up each instrument before switching.
+- Skipped inactive grain slots and calculated stereo gains once per grain. Existing grains finish naturally when the budget is reduced.
+- Added automatic vectorscope zoom up to 16× for quiet signals while preserving stereo balance and audio levels.
+- Added `npm run version:sync` for package.json, the README badge and the hosted release version. Hardware and simulator About screens, installer metadata and release assets now use the package version.
+
+## [0.2.0] - 2026-12-16
+
+- Added a live stereo Granulator with freeze, pitch, reverse, feedback, spray, timing and size variation, dry/wet mix and selectable 8/12/16/24 grain budgets.
+- Added G8 with 64 adjustable gate levels, five synchronized rates, smoothing, live pad editing and PRE/POST FX routing. Factory sounds include editable patterns with both devices bypassed.
+- Saved both devices with user sounds and browser projects. Older sounds load with the devices bypassed. Earlier firmware cannot load newly saved sounds.
+- Recognized Tape-Deck SMK37 application and updater ports in MonoMI MIDI discovery and automatic selection.
+- The browser updater now stops if another updater conflicts with the selected keyboard. During the switch to update mode, it checks that the selected output disconnects, other keyboards stay connected and only one matching updater appears. Before installation, it rechecks the device identity and requires both MIDI ports to remain connected with matching IDs.
+- When resuming an update, the browser rechecks the MIDI ports after the keyboard replies. It stops if another SMK appears or an original updater port changes.
+- **Connect and check** now explains when it clears a verified connection and how to enable installation again with **Start device updater**.
 
 ## [0.1.2] - 2026-12-16
 
