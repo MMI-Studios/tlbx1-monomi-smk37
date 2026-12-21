@@ -28,6 +28,7 @@ static unsigned held(void){unsigned n=0;for(unsigned s=0;s<2;s++)for(unsigned k=
 static void note(unsigned owner,unsigned n){int pitch=(int)n+octave*12;fe_on(&engine,owner,pitch<0?0:pitch>127?127:(unsigned)pitch);}
 static void gate(void){if(hold||sustain)return;unsigned best=0,owner=256;for(unsigned s=0;s<2;s++)for(unsigned k=0;k<128;k++)if(keys[s][k]&&order[s][k]>best){best=order[s][k];owner=s*128+k;}if(owner<256){if(!engine.down||engine.owner!=owner)note(owner,owner%128);}else if(engine.owner<256)fe_off(&engine,engine.owner);}
 void af_init(void){budget=12;devices_reset();fe_init(&engine);vf_fx_init();for(unsigned s=0;s<2;s++)for(unsigned k=0;k<128;k++)keys[s][k]=order[s][k]=0;for(unsigned i=0;i<128;i++)steps[i]=0;mask[0]=mask[1]=0xffffffffu;mask[2]=0x7fffu;mask[ME_LEVEL/32]&=~(1u<<(ME_LEVEL%32));view=V_HOME;bank=modbank=envbank=page=shift=buttons=pads=playing=hold=sustain=position=elapsed=selected=global=visual=preset=loaded=dirty=clock_=0;octave=0;tempo=120;master=90;editpad=16;af_visual_reset();af_patch_reset();}
+void af_reset_controls(void){shift=buttons=pads=0;editpad=16;}
 void af_release(void){gr_reset();for(unsigned s=0;s<2;s++)for(unsigned k=0;k<128;k++)keys[s][k]=0;hold=sustain=playing=0;fe_release(&engine);}
 void af_key(unsigned n,unsigned v){if(n>=128)return;keys[0][n]=v;if(v){order[0][n]=++clock_;note(n,n);}gate();}
 /* USB MIDI device settings (Global MIDI page; not saved, defaults at power-on):
